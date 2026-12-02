@@ -1,0 +1,17 @@
+# Compile et teste les contrats à chaque envoi : le résultat est public, comme le code.
+name: Tests des contrats
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

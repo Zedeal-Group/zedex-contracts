@@ -1,0 +1,25 @@
+{
+  "name": "zedex-escrow",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Contrat de séquestre P2P Zedex (Solidity, Hardhat 3)",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat test solidity",
+    "coverage": "hardhat test solidity --coverage",
+    "abi": "hardhat build && node scripts/export-abi.mjs",
+    "deploy:dry:testnet": "node --env-file=.env scripts/deploy.mjs celoSepolia",
+    "deploy:dry:mainnet": "node --env-file=.env scripts/deploy.mjs celo"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.6.1",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.5",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "3.9.1",
+    "typescript": "~6.0.3"
+  }
+}

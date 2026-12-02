@@ -1,0 +1,6 @@
+.env
+.env.tron
+node_modules/
+artifacts/
+cache/
+coverage/
