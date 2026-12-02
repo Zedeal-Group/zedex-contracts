@@ -160,7 +160,7 @@ Le même code Solidity est compilé avec TronBox (spec 10.5). Exemples dans `tro
 
 # Séquestre v2 : coffres par échange (adresse de dépôt)
 
-Parcours, garanties et plan de bascule pour le propriétaire : voir `DESIGN-v2.md`. Cette section décrit les contrats.
+Cette section décrit les contrats.
 
 Problème résolu : connecter un wallet et signer est trop compliqué. Le vendeur envoie ses jetons depuis n'importe où
 (Binance, Trust Wallet, OKX...) à une **adresse unique à l'échange**. Cette adresse est celle d'un petit coffre
@@ -223,7 +223,7 @@ un seul tour de signature pour le multisig de l'arbitre. Le coffre ne fait confi
 - Réentrance : état (`settled`) mis à jour avant tout transfert, plus un verrou ; un jeton qui rappelle la fabrique pendant
   un transfert échoue.
 - Pas de proxy, pas d'administrateur, pas de pause, **pas de commission dans le contrat** : la commission se prélève hors
-  contrat (voir DESIGN-v2.md, questions ouvertes). Pas de fonction pour les TRX : le coffre n'accepte pas de TRX.
+  contrat. Pas de fonction pour les TRX : le coffre n'accepte pas de TRX.
 - Échéance : fixée dans l'adresse. Après `deadline`, l'arbitre peut encore `release` tant que personne n'a remboursé.
   L'API met l'échéance assez loin (96 h par défaut) pour couvrir dépôt, paiement et litige.
 
@@ -302,4 +302,14 @@ Rien n'est déployé depuis ce dépôt. Étapes, dans l'ordre :
    `computeVaultAddress` de l'API pour un jeu de paramètres réel ; l'API refuse de dénouer si son adresse stockée ne se
    recalcule pas, mais ce contrôle sur Nile est à faire une fois à la main.
 7. Arbitre : permission multisig native de TRON (2 sur 3) sur un compte dédié, qui sera `arbiter` dans les coffres ;
-   un signataire externe enregistré côté API (voir DESIGN-v2.md) envoie `release` / `refund` signés par ce multisig.
+   un signataire externe enregistré côté API envoie `release` / `refund` signés par ce multisig.
+
+
+## Testnets, jetons de test et licence
+
+- Licence : **MIT** (voir `LICENSE`), identifiant `SPDX-License-Identifier: MIT` dans chaque contrat.
+- `src/test-tokens/ZedexTestToken.sol` : « Test USDT (Zedex) » et « Test USDC (Zedex) », 6 décimales, **sans aucune valeur**,
+  robinet public `faucet(address)` (1 000 jetons par adresse et par jour, sans CAPTCHA). À ne jamais autoriser dans une fabrique de mainnet.
+- `scripts/deploy-testnet.mjs` déploie les jetons de test puis la fabrique sur TRON Nile ou Celo Sepolia (jamais sur mainnet).
+  Les adresses, transactions et liens d'explorateur sont dans `DEPLOYMENTS.md` et `deployments/*.json`.
+- La fabrique est la même sur TRON et sur les EVM : seul le préfixe CREATE2 change (`0x41` sur TRON, `0xff` ailleurs, fixé au déploiement).

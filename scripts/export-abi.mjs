@@ -6,6 +6,7 @@ for (const [name, path] of [
   ["EscrowP2P", "src/EscrowP2P.sol"],
   ["ZedexVaultFactory", "src/vault/ZedexVaultFactory.sol"],
   ["ZedexVault", "src/vault/ZedexVault.sol"],
+  ["ZedexTestToken", "src/test-tokens/ZedexTestToken.sol"],
 ]) {
   const artifact = JSON.parse(readFileSync(`artifacts/${path}/${name}.json`, "utf8"));
   writeFileSync(`abi/${name}.json`, JSON.stringify(artifact.abi, null, 2) + "\n");

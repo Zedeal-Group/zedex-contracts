@@ -1,0 +1,35 @@
+{
+  "deployedAt": "2026-12-02T15:39:59.259Z",
+  "network": "Celo Sepolia",
+  "chainId": 11142220,
+  "deployer": "0xe3b2bF5CcE2f3B638dF0e40ff0e727cA2A573482",
+  "explorer": "https://celo-sepolia.blockscout.com",
+  "tokens": {
+    "USDT": {
+      "name": "Test USDT (Zedex)",
+      "symbol": "tUSDT",
+      "decimals": 6,
+      "address": "0xb590a3480cac3904d85d0b5a9ac16e29e7bf6523",
+      "txHash": "0x2e4235285570d6991581af02bd4777ccb56898793a77edab026c75ed830587ae",
+      "block": 42942014
+    },
+    "USDC": {
+      "name": "Test USDC (Zedex)",
+      "symbol": "tUSDC",
+      "decimals": 6,
+      "address": "0x4b468cb2a0e776790091f10b1e2be2125d02a2fe",
+      "txHash": "0xd0c45480ccb3ead2e041ec2283e72c25877ba543eb0342331613abd07daa329a",
+      "block": 42942016
+    }
+  },
+  "factory": {
+    "address": "0xeb3c0985007d66a5f0edf7c23ad12cb8ed79d1da",
+    "txHash": "0x2d6dc19e1004e69f7f95c016e905d5d01be5c4669427cfc9e7c650db148725eb",
+    "create2Prefix": "0xff",
+    "initCodeHash": "0xcdf027946590a02142bff56ce1f10da21b61b0d3d6ae9bb510ac3b392bed076c"
+  },
+  "unusedDuplicateFactory": {
+    "address": "0xdd6f478449eb32709d5da9954b36dedcf94cc037",
+    "note": "premier déploiement, même code ; non utilisé"
+  }
+}

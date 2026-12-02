@@ -10,7 +10,9 @@
     "coverage": "hardhat test solidity --coverage",
     "abi": "hardhat build && node scripts/export-abi.mjs",
     "deploy:dry:testnet": "node --env-file=.env scripts/deploy.mjs celoSepolia",
-    "deploy:dry:mainnet": "node --env-file=.env scripts/deploy.mjs celo"
+    "deploy:dry:mainnet": "node --env-file=.env scripts/deploy.mjs celo",
+    "deploy:testnet:nile": "node scripts/deploy-testnet.mjs tron-nile",
+    "deploy:testnet:celo": "node scripts/deploy-testnet.mjs celo-sepolia"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.6.1",
@@ -21,5 +23,6 @@
     "forge-std": "github:foundry-rs/forge-std#v1.9.4",
     "hardhat": "3.9.1",
     "typescript": "~6.0.3"
-  }
+  },
+  "license": "MIT"
 }
